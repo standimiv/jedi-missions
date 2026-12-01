@@ -8,6 +8,17 @@ beforeEach(() => {
   localStorage.clear();
 });
 
+test('shows the loader on the journal view while missions generate', () => {
+  render(
+    <TodoProvider>
+      <TodoList pane="journal" />
+    </TodoProvider>
+  );
+
+  expect(screen.getByText(/consulting the force/i)).toBeInTheDocument();
+  expect(screen.queryByRole('heading', {name: /mission journal/i})).not.toBeInTheDocument();
+});
+
 test('renders saved missions instead of the offline error', () => {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({
     todos: [{

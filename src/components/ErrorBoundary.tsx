@@ -96,10 +96,10 @@ class ErrorBoundary extends Component<Props, State> {
               <div className="error-suggestions">
                 <h3>How to restore balance:</h3>
                 <ul>
-                  <li>🔄 Try reloading the page</li>
-                  <li>🧹 Clear your browser cache</li>
-                  <li>🌐 Check your internet connection</li>
-                  <li>⏰ Wait a moment and try again</li>
+                  <li>Try reloading the page</li>
+                  <li>Clear your browser cache</li>
+                  <li>Check your internet connection</li>
+                  <li>Wait a moment and try again</li>
                 </ul>
               </div>
             </div>
@@ -109,7 +109,6 @@ class ErrorBoundary extends Component<Props, State> {
                 className="action-btn primary-btn"
                 onClick={this.handleReload}
               >
-                <span className="btn-icon">🔄</span>
                 Reload Application
               </button>
 
@@ -117,7 +116,6 @@ class ErrorBoundary extends Component<Props, State> {
                 className="action-btn secondary-btn"
                 onClick={this.handleReset}
               >
-                <span className="btn-icon">🔧</span>
                 Try Again
               </button>
             </div>

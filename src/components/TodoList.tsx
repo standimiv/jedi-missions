@@ -128,14 +128,6 @@ const TodoList: React.FC<TodoListProps> = ({onRetry, pane = 'missions'}) => {
     && (status === 'completed' || activeMissions.length === 0)
     && (status === 'active' || completedMissions.length === 0);
 
-  if (pane === 'journal') {
-    return (
-      <div className="todo-list-container" id="mission-journal" tabIndex={-1} aria-label="Mission journal">
-        <Journal entries={state.journal} />
-      </div>
-    );
-  }
-
   if (state.isLoading) {
     return (
       <div className="todo-list-container" id="mission-list">
@@ -144,6 +136,14 @@ const TodoList: React.FC<TodoListProps> = ({onRetry, pane = 'missions'}) => {
           size="large"
           variant="lightsaber"
         />
+      </div>
+    );
+  }
+
+  if (pane === 'journal') {
+    return (
+      <div className="todo-list-container" id="mission-journal" tabIndex={-1} aria-label="Mission journal">
+        <Journal entries={state.journal} />
       </div>
     );
   }
