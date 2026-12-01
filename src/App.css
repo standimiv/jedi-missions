@@ -173,8 +173,21 @@
   margin-top: var(--spacing-md);
 }
 
-.save-actions .status-retry {
+.save-actions .save-btn {
   margin-left: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-dark-accent);
+  border-radius: var(--border-radius-sm);
+  padding: var(--spacing-xs) var(--spacing-md);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.save-actions .save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .status-icon {

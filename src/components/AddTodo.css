@@ -261,7 +261,13 @@
 }
 
 .btn-icon {
+  display: inline-flex;
+  align-items: center;
   font-size: var(--font-size-base);
+}
+
+.btn-icon .difficulty-mark {
+  width: 1.5rem;
 }
 
 .cancel-btn {

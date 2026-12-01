@@ -179,7 +179,9 @@ const AddTodo: React.FC = () => {
             onClick={handleCancel}
             className="action-btn cancel-btn"
           >
-            <span className="btn-icon">↩️</span>
+            <span className="btn-icon" aria-hidden="true">
+              <DifficultyMark difficulty="knight" />
+            </span>
             Cancel
           </button>
           <button
@@ -188,7 +190,9 @@ const AddTodo: React.FC = () => {
             disabled={!taskText.trim()}
             className="action-btn cancel-btn"
           >
-            <span className="btn-icon">📌</span>
+            <span className="btn-icon" aria-hidden="true">
+              <DifficultyMark difficulty="padawan" />
+            </span>
             Save template
           </button>
           <button
@@ -196,7 +200,9 @@ const AddTodo: React.FC = () => {
             disabled={!taskText.trim()}
             className="action-btn submit-btn"
           >
-            <span className="btn-icon">🚀</span>
+            <span className="btn-icon" aria-hidden="true">
+              <DifficultyMark difficulty="master" />
+            </span>
             Accept Mission
           </button>
         </div>

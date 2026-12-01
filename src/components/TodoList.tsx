@@ -179,11 +179,7 @@ const TodoList: React.FC<TodoListProps> = ({onRetry, pane = 'missions'}) => {
           </button>
         </div>
       ) : totalTodos === 0 ? (
-        <div className="empty-state">
-          <h3>No Active Missions</h3>
-          <p>The galaxy is at peace... for now.</p>
-          <p className="empty-hint">Generate your Jedi missions to begin your journey.</p>
-        </div>
+        <p className="filter-empty">No active missions.</p>
       ) : (
         <>
           <div className="mission-stats" role="region" aria-labelledby="stats-heading">

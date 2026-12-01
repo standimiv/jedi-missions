@@ -192,12 +192,12 @@ const AppContent: React.FC = () => {
           {/* Add Todo Component */}
           <AddTodo />
           <div className="save-actions">
-            <button type="button" className="status-retry" onClick={exportSave}>
+            <button type="button" className="save-btn" onClick={exportSave}>
               Export save
             </button>
             <button
               type="button"
-              className="status-retry"
+              className="save-btn"
               onClick={() => fileRef.current?.click()}
               disabled={state.isLoading}
             >
@@ -228,13 +228,11 @@ const AppContent: React.FC = () => {
         {/* Status Information */}
         {importError && (
           <div className="status-message error" role="status">
-            <span className="status-icon">⚠️</span>
             <span>{importError}</span>
           </div>
         )}
         {state.error && (
           <div className="status-message error" role="status">
-            <span className="status-icon">⚠️</span>
             <span>{state.error}</span>
             <button
               type="button"
@@ -248,7 +246,6 @@ const AppContent: React.FC = () => {
         )}
         {notice && !state.error && (
           <div className="status-message notice" role="status">
-            <span className="status-icon">ℹ️</span>
             <span>{notice}</span>
           </div>
         )}
