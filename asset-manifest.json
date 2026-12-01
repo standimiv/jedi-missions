@@ -1,15 +1,21 @@
 {
   "files": {
-    "main.css": "/jedi-missions/static/css/main.dc95d7b4.css",
-    "main.js": "/jedi-missions/static/js/main.0b899a83.js",
+    "main.css": "/jedi-missions/static/css/main.ec215116.css",
+    "main.js": "/jedi-missions/static/js/main.46be0b40.js",
     "static/js/453.228c86cb.chunk.js": "/jedi-missions/static/js/453.228c86cb.chunk.js",
+    "static/media/ibm-plex-sans-latin-600-normal.woff2": "/jedi-missions/static/media/ibm-plex-sans-latin-600-normal.24bc59b4b4ad02d1666d.woff2",
+    "static/media/ibm-plex-sans-latin-600-normal.woff": "/jedi-missions/static/media/ibm-plex-sans-latin-600-normal.d73e2e25bcd162ae992f.woff",
+    "static/media/ibm-plex-sans-latin-400-normal.woff2": "/jedi-missions/static/media/ibm-plex-sans-latin-400-normal.3160b5c6767eb4c69c78.woff2",
+    "static/media/ibm-plex-sans-latin-400-normal.woff": "/jedi-missions/static/media/ibm-plex-sans-latin-400-normal.65b2eda743bf11103476.woff",
+    "static/media/orbitron-latin-700-normal.woff": "/jedi-missions/static/media/orbitron-latin-700-normal.db0dab5667f566d734e6.woff",
+    "static/media/orbitron-latin-700-normal.woff2": "/jedi-missions/static/media/orbitron-latin-700-normal.34aedf2c92e720c39130.woff2",
     "index.html": "/jedi-missions/index.html",
-    "main.dc95d7b4.css.map": "/jedi-missions/static/css/main.dc95d7b4.css.map",
-    "main.0b899a83.js.map": "/jedi-missions/static/js/main.0b899a83.js.map",
+    "main.ec215116.css.map": "/jedi-missions/static/css/main.ec215116.css.map",
+    "main.46be0b40.js.map": "/jedi-missions/static/js/main.46be0b40.js.map",
     "453.228c86cb.chunk.js.map": "/jedi-missions/static/js/453.228c86cb.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.dc95d7b4.css",
-    "static/js/main.0b899a83.js"
+    "static/css/main.ec215116.css",
+    "static/js/main.46be0b40.js"
   ]
 }
