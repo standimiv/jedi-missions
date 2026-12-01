@@ -8,6 +8,22 @@ export interface Todo {
   completed: boolean;
   difficulty: TaskDifficulty;
   createdAt: Date;
+  custom?: boolean;
+}
+
+// One line written when a mission is completed
+export interface JournalEntry {
+  id: string;
+  text: string;
+  difficulty: TaskDifficulty;
+  completedAt: string;
+}
+
+// A reusable custom mission the user saved locally
+export interface MissionTemplate {
+  id: string;
+  text: string;
+  difficulty: TaskDifficulty;
 }
 
 // Task template for generation
@@ -35,14 +51,21 @@ export interface AppState {
   isLoading: boolean;
   error: string | null;
   swapiData: TemplateData;
+  journal: JournalEntry[];
+  templates: MissionTemplate[];
 }
 
 // Actions for todo management
 export type TodoAction =
   | {type: 'ADD_TODO'; payload: Todo}
-  | {type: 'TOGGLE_TODO'; payload: string}
+  | {type: 'TOGGLE_TODO'; payload: {id: string; journalEntry?: JournalEntry}}
   | {type: 'DELETE_TODO'; payload: string}
   | {type: 'SET_TODOS'; payload: Todo[]}
   | {type: 'SET_LOADING'; payload: boolean}
   | {type: 'SET_ERROR'; payload: string | null}
-  | {type: 'SET_SWAPI_DATA'; payload: TemplateData};
+  | {type: 'SET_SWAPI_DATA'; payload: TemplateData}
+  | {type: 'UPDATE_TODO'; payload: {id: string; text: string; difficulty: TaskDifficulty}}
+  | {type: 'ADD_TEMPLATE'; payload: MissionTemplate}
+  | {type: 'DELETE_TEMPLATE'; payload: string}
+  | {type: 'CLEAR_JOURNAL'}
+  | {type: 'RESTORE'; payload: {todos: Todo[]; journal: JournalEntry[]; templates: MissionTemplate[]; swapiData: TemplateData}};

@@ -1,15 +1,28 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {Todo} from '../types/app';
+import {TaskDifficulty, Todo} from '../types/app';
 import {useTodoContext} from '../context/TodoContext';
+import DifficultyMark from './DifficultyMark';
 import './TodoItem.css';
 
 interface TodoItemProps {
   todo: Todo;
 }
 
+const motionDelay = (ms: number): number => {
+  if (typeof window.matchMedia === 'function'
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return 0;
+  }
+  return ms;
+};
+
 const TodoItem: React.FC<TodoItemProps> = ({todo}) => {
   const [isAnimating, setIsAnimating] = useState<'completing' | 'deleting' | null>(null);
-  const {toggleTodo, deleteTodo} = useTodoContext();
+  const [announcement, setAnnouncement] = useState('');
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(todo.text);
+  const [draftDifficulty, setDraftDifficulty] = useState<TaskDifficulty>(todo.difficulty);
+  const {toggleTodo, deleteTodo, updateTodo} = useTodoContext();
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -25,11 +38,13 @@ const TodoItem: React.FC<TodoItemProps> = ({todo}) => {
       clearTimeout(timeoutRef.current);
     }
     setIsAnimating('completing');
+    const completing = !todo.completed;
     timeoutRef.current = setTimeout(() => {
       timeoutRef.current = null;
       toggleTodo(todo.id);
+      setAnnouncement(completing ? `Mission completed: ${todo.text}` : `Mission reopened: ${todo.text}`);
       setIsAnimating(null);
-    }, 600);
+    }, motionDelay(600));
   };
 
   const handleDelete = () => {
@@ -40,20 +55,8 @@ const TodoItem: React.FC<TodoItemProps> = ({todo}) => {
     timeoutRef.current = setTimeout(() => {
       timeoutRef.current = null;
       deleteTodo(todo.id);
-    }, 500);
-  };
-
-  const getDifficultyIcon = (difficulty: string) => {
-    switch (difficulty) {
-      case 'padawan':
-        return '🌟';
-      case 'knight':
-        return '⚔️';
-      case 'master':
-        return '🔥';
-      default:
-        return '📋';
-    }
+      document.getElementById('mission-list')?.focus();
+    }, motionDelay(500));
   };
 
   const getDifficultyLabel = (difficulty: string) => {
@@ -76,17 +79,57 @@ const TodoItem: React.FC<TodoItemProps> = ({todo}) => {
       aria-labelledby={`todo-text-${todo.id}`}
       aria-describedby={`todo-difficulty-${todo.id} todo-date-${todo.id}`}
     >
+      <span className="completion-flash" aria-hidden="true" />
+
       {/* Difficulty Badge */}
       <div className="difficulty-badge" id={`todo-difficulty-${todo.id}`}>
-        <span className="difficulty-icon" aria-hidden="true">{getDifficultyIcon(todo.difficulty)}</span>
+        <DifficultyMark difficulty={todo.difficulty} />
         <span className="difficulty-label">{getDifficultyLabel(todo.difficulty)} Level</span>
       </div>
 
       {/* Mission Content */}
       <div className="mission-content">
-        <div className="mission-text" id={`todo-text-${todo.id}`}>
-          {todo.text}
-        </div>
+        {editing ? (
+          <form
+            className="mission-edit"
+            onSubmit={(event) => {
+              event.preventDefault();
+              const text = draft.trim();
+              if (!text) {
+                return;
+              }
+              updateTodo(todo.id, text, draftDifficulty);
+              setEditing(false);
+            }}
+          >
+            <label className="sr-only" htmlFor={`edit-${todo.id}`}>Mission text</label>
+            <textarea
+              id={`edit-${todo.id}`}
+              value={draft}
+              maxLength={200}
+              rows={3}
+              onChange={(event) => setDraft(event.target.value)}
+            />
+            <label className="sr-only" htmlFor={`edit-difficulty-${todo.id}`}>Difficulty</label>
+            <select
+              id={`edit-difficulty-${todo.id}`}
+              value={draftDifficulty}
+              onChange={(event) => setDraftDifficulty(event.target.value as TaskDifficulty)}
+            >
+              <option value="padawan">Padawan</option>
+              <option value="knight">Knight</option>
+              <option value="master">Master</option>
+            </select>
+            <div className="mission-edit-actions">
+              <button type="button" onClick={() => setEditing(false)}>Cancel</button>
+              <button type="submit" disabled={!draft.trim()}>Save</button>
+            </div>
+          </form>
+        ) : (
+          <div className="mission-text" id={`todo-text-${todo.id}`}>
+            {todo.text}
+          </div>
+        )}
 
         {/* Mission Date */}
         <div className="mission-date" id={`todo-date-${todo.id}`}>
@@ -96,6 +139,8 @@ const TodoItem: React.FC<TodoItemProps> = ({todo}) => {
       </div>
 
       {/* Action Buttons */}
+      <div className="sr-only" aria-live="polite">{announcement}</div>
+
       <div className="action-buttons" role="group" aria-label="Task actions">
         <button
           className={`action-btn complete-btn ${todo.completed ? 'completed' : ''}`}
@@ -104,12 +149,31 @@ const TodoItem: React.FC<TodoItemProps> = ({todo}) => {
           disabled={isAnimating !== null}
         >
           <span className="btn-icon" aria-hidden="true">
-            {todo.completed ? '↩️' : '✅'}
+            <DifficultyMark difficulty={todo.completed ? 'knight' : 'padawan'} />
           </span>
           <span className="btn-text">
             {todo.completed ? 'Reopen' : 'Complete'}
           </span>
         </button>
+
+        {todo.custom && !editing && (
+          <button
+            type="button"
+            className="action-btn"
+            onClick={() => {
+              setDraft(todo.text);
+              setDraftDifficulty(todo.difficulty);
+              setEditing(true);
+            }}
+            aria-label={`Edit mission "${todo.text}"`}
+            disabled={isAnimating !== null}
+          >
+            <span className="btn-icon" aria-hidden="true">
+              <DifficultyMark difficulty="knight" />
+            </span>
+            <span className="btn-text">Edit</span>
+          </button>
+        )}
 
         <button
           className="action-btn delete-btn"
@@ -117,21 +181,13 @@ const TodoItem: React.FC<TodoItemProps> = ({todo}) => {
           aria-label={`Delete mission "${todo.text}"`}
           disabled={isAnimating !== null}
         >
-          <span className="btn-icon" aria-hidden="true">🗡️</span>
+          <span className="btn-icon" aria-hidden="true">
+            <DifficultyMark difficulty="master" />
+          </span>
           <span className="btn-text">Abandon</span>
         </button>
       </div>
 
-      {/* Force Effect Overlay for Completed Items */}
-      {todo.completed && (
-        <div className="force-overlay">
-          <div className="force-particles">
-            <span className="particle">✨</span>
-            <span className="particle">⭐</span>
-            <span className="particle">✨</span>
-          </div>
-        </div>
-      )}
     </li>
   );
 };

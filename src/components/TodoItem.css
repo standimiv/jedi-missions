@@ -1,6 +1,9 @@
 /* TodoItem Component Styles */
 .todo-item {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   background: linear-gradient(135deg, var(--color-dark-secondary), var(--color-dark-tertiary));
   border: 1px solid var(--color-dark-accent);
   border-radius: var(--border-radius-lg);
@@ -38,8 +41,47 @@
 }
 
 .todo-item.completed .mission-text {
-  text-decoration: line-through;
   color: var(--color-text-muted);
+}
+
+.completion-flash {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 4px;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: #ffffff;
+  box-shadow:
+    0 0 10px var(--color-sith-yellow),
+    0 0 18px var(--color-sith-red);
+}
+
+.todo-item.force-completing .completion-flash {
+  animation: completion-blade 0.6s ease-out;
+}
+
+@keyframes completion-blade {
+  0% {
+    opacity: 0;
+    top: 50%;
+    height: 0;
+  }
+
+  35% {
+    opacity: 1;
+    top: 0;
+    height: 100%;
+    width: 6px;
+  }
+
+  100% {
+    opacity: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+  }
 }
 
 /* Difficulty Badge */
@@ -79,6 +121,9 @@
 
 /* Mission Content */
 .mission-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
   margin-bottom: var(--spacing-lg);
   min-width: 0;
 }
@@ -94,6 +139,7 @@
 }
 
 .mission-date {
+  margin-top: auto;
   font-size: var(--font-size-xs);
   color: var(--color-text-muted);
   font-style: italic;
@@ -129,7 +175,13 @@
 }
 
 .btn-icon {
+  display: inline-flex;
+  align-items: center;
   font-size: var(--font-size-sm);
+}
+
+.btn-icon .difficulty-mark {
+  width: 1.5rem;
 }
 
 .btn-text {
@@ -754,4 +806,39 @@
     border: 0;
   }
 
+}
+
+/* After the 480px rules so equal-specificity animation declarations do not win. */
+@media (prefers-reduced-motion: reduce) {
+  .todo-item.force-completing,
+  .todo-item.force-completing .completion-flash,
+  .todo-item.lightsaber-deleting,
+  .todo-item.slide-in-new,
+  .todo-item:hover,
+  .complete-btn:hover,
+  .delete-btn:hover {
+    animation: none;
+  }
+}
+
+.mission-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mission-edit textarea,
+.mission-edit select,
+.mission-edit button {
+  font: inherit;
+  color: var(--color-text-primary);
+  background: var(--color-dark-secondary);
+  border: 1px solid var(--color-dark-accent);
+  border-radius: var(--border-radius-md);
+  padding: 0.35rem 0.5rem;
+}
+
+.mission-edit-actions {
+  display: flex;
+  gap: 0.5rem;
 }

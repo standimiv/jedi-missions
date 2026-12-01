@@ -23,9 +23,32 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
   padding-bottom: var(--spacing-md);
   border-bottom: 1px solid var(--color-dark-accent);
+}
+
+.pane-switch {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+}
+
+.pane-switch button {
+  background: transparent;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-dark-accent);
+  border-radius: var(--border-radius-sm);
+  padding: var(--spacing-xs) var(--spacing-md);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.pane-switch button.is-selected {
+  color: var(--color-sith-orange);
+  border-color: var(--color-sith-orange);
+  background: rgba(255, 69, 0, 0.1);
 }
 
 .content-title {
@@ -67,8 +90,14 @@
 }
 
 .generate-btn .btn-icon {
+  display: inline-flex;
+  align-items: center;
   font-size: var(--font-size-lg);
   animation: spin 1s linear infinite;
+}
+
+.generate-btn .difficulty-mark {
+  width: 1.5rem;
 }
 
 .generate-btn:not(:disabled) .btn-icon {
@@ -94,6 +123,7 @@
 .status-message {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--spacing-sm);
   padding: var(--spacing-md) var(--spacing-lg);
   border-radius: var(--border-radius-md);
@@ -111,6 +141,53 @@
   background: rgba(74, 144, 226, 0.1);
   border: 1px solid var(--color-padawan);
   color: var(--color-padawan);
+}
+
+.status-message.notice {
+  background: rgba(255, 215, 0, 0.08);
+  border: 1px solid var(--color-sith-yellow);
+  color: var(--color-sith-yellow);
+}
+
+.status-retry {
+  margin-left: auto;
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: var(--border-radius-md);
+  padding: 0.25rem 0.75rem;
+  cursor: pointer;
+  font: inherit;
+}
+
+.status-retry:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.save-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+.save-actions .save-btn {
+  margin-left: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-dark-accent);
+  border-radius: var(--border-radius-sm);
+  padding: var(--spacing-xs) var(--spacing-md);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.save-actions .save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .status-icon {
