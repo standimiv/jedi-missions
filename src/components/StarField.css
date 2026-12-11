@@ -5,6 +5,7 @@
   left: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   z-index: var(--z-starfield);
   pointer-events: none;
   overflow: hidden;
@@ -119,7 +120,8 @@
   }
 
   .nebula-cloud {
-    filter: blur(50px);
+    filter: none;
+    animation: none;
   }
 
   .nebula-1 {

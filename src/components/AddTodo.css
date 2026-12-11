@@ -335,6 +335,11 @@
 
 /* Responsive Design */
 @media (max-width: 768px) {
+  .template-list button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
   .add-todo-container.expanded {
     padding: var(--spacing-lg);
   }
@@ -368,5 +373,52 @@
 
   .mission-input {
     min-height: 60px;
+  }
+}
+
+@media (hover: none) {
+  .expand-btn:hover {
+    background: linear-gradient(135deg, var(--color-dark-secondary), var(--color-dark-tertiary));
+    border-color: var(--color-sith-red);
+    box-shadow: none;
+    transform: none;
+  }
+
+  .collapse-btn:hover {
+    background: none;
+    color: var(--color-text-muted);
+  }
+
+  .difficulty-card:hover {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: var(--color-dark-accent);
+    box-shadow: none;
+    transform: none;
+  }
+
+  .difficulty-card.selected:hover {
+    background: rgba(220, 20, 60, 0.1);
+    border-color: var(--color-sith-red);
+    box-shadow: var(--glow-subtle);
+  }
+
+  .cancel-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--color-dark-accent), var(--color-dark-tertiary));
+    color: var(--color-text-secondary);
+    transform: none;
+  }
+
+  .submit-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--color-sith-red), var(--color-sith-dark-red));
+    box-shadow: none;
+    transform: none;
+  }
+
+  .expand-btn:active,
+  .collapse-btn:active,
+  .cancel-btn:active:not(:disabled),
+  .submit-btn:active:not(:disabled),
+  .template-list button:active {
+    transform: scale(0.98);
   }
 }

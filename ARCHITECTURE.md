@@ -72,6 +72,10 @@ A production build registers `public/sw.js`, which caches same-origin assets for
 - **Non-blocking notices:** when missions exist but SWAPI was unavailable, `state.error` carries a short notice while `TodoList` still renders the list (full-screen error UI only when there are zero missions).
 - **Status banner** in `App.tsx` repeats the same message below Mission Control and offers **Retry SWAPI** without a full reload. A successful generation of fewer than ten missions shows a separate notice.
 
+## Narrow screens
+
+At 768px and below, the header and the lightsaber bar stay fixed and the mission list scrolls between them. The page uses the dynamic viewport height and the device safe area, so the blade clears the home indicator. Complete, Reopen, Edit, and Abandon keep their labels in one row. The view switch, those actions, search, the difficulty and status filters, Clear journal, Undo, template actions, and Retry SWAPI use at least a 44px tap height. Export and Import sit behind **Save file**; wider screens still show both buttons. Journal lines wrap. The footer blade shimmer and the nebula blur pause. Pressing a control scales it slightly, and hover lifts are kept for pointers that can hover.
+
 ## Intentional limitations
 
 These are product choices, not bugs:

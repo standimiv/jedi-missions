@@ -1,6 +1,7 @@
 /* App Layout Styles */
 .app-layout {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   background-color: var(--color-dark-primary);
@@ -371,13 +372,33 @@
 
 /* Responsive Design */
 @media (max-width: 768px) {
+  .app-layout {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .app-header,
+  .app-footer {
+    flex-shrink: 0;
+    z-index: 2;
+  }
+
+  .app-header {
+    padding: var(--spacing-sm);
+    padding-top: calc(var(--spacing-sm) + env(safe-area-inset-top, 0px));
+  }
+
   .header-content {
     flex-direction: column;
     text-align: center;
+    gap: var(--spacing-xs);
   }
 
   .app-title {
-    font-size: var(--font-size-2xl);
+    font-size: var(--font-size-xl);
+    letter-spacing: 0.5px;
+    line-height: 1.2;
   }
 
   .mission-status {
@@ -385,12 +406,33 @@
     text-align: center;
   }
 
+  .status-text {
+    margin-bottom: 0;
+  }
+
   .app-main {
-    padding: var(--spacing-lg) var(--spacing-sm);
+    min-height: 0;
+    overflow-y: auto;
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+
+  .app-footer {
+    padding: var(--spacing-sm);
+    padding-bottom: calc(var(--spacing-sm) + env(safe-area-inset-bottom, 0px));
   }
 
   .lightsaber-hilt {
     width: 30px;
     height: 16px;
+  }
+
+  .lightsaber-blade,
+  .lightsaber-progress .lightsaber-blade.blade-rank-master {
+    animation: none;
+  }
+
+  .lightsaber-blade::after {
+    animation: none;
+    opacity: 0;
   }
 }

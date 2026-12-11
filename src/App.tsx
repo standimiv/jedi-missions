@@ -22,6 +22,7 @@ const AppContent: React.FC = () => {
   const [notice, setNotice] = useState<string | null>(null);
   const [importError, setImportError] = useState<string | null>(null);
   const [pane, setPane] = useState<'missions' | 'journal'>('missions');
+  const [saveOpen, setSaveOpen] = useState(false);
   missionCount.current = state.todos.length;
   swapiDataRef.current = state.swapiData;
 
@@ -191,32 +192,42 @@ const AppContent: React.FC = () => {
 
           {/* Add Todo Component */}
           <AddTodo />
-          <div className="save-actions">
-            <button type="button" className="save-btn" onClick={exportSave}>
-              Export save
-            </button>
+          <div className={`save-actions${saveOpen ? ' is-open' : ''}`}>
             <button
               type="button"
-              className="save-btn"
-              onClick={() => fileRef.current?.click()}
-              disabled={state.isLoading}
+              className="save-summary"
+              aria-expanded={saveOpen}
+              onClick={() => setSaveOpen(open => !open)}
             >
-              Import save
+              Save file
             </button>
-            <input
-              ref={fileRef}
-              type="file"
-              accept="application/json,.json"
-              hidden
-              aria-label="Import save file"
-              onChange={(event) => {
-                const file = event.target.files?.[0];
-                event.target.value = '';
-                if (file) {
-                  importSave(file);
-                }
-              }}
-            />
+            <div className="save-menu">
+              <button type="button" className="save-btn" onClick={exportSave}>
+                Export save
+              </button>
+              <button
+                type="button"
+                className="save-btn"
+                onClick={() => fileRef.current?.click()}
+                disabled={state.isLoading}
+              >
+                Import save
+              </button>
+              <input
+                ref={fileRef}
+                type="file"
+                accept="application/json,.json"
+                hidden
+                aria-label="Import save file"
+                onChange={(event) => {
+                  const file = event.target.files?.[0];
+                  event.target.value = '';
+                  if (file) {
+                    importSave(file);
+                  }
+                }}
+              />
+            </div>
           </div>
         </div>
 

@@ -330,19 +330,23 @@
   }
 
   .action-buttons {
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: nowrap;
   }
 
   .action-btn {
-    padding: var(--spacing-sm);
+    flex: 1 1 0;
+    min-height: 44px;
+    min-width: 0;
+    padding: 0.4rem 0.2rem;
+    letter-spacing: 0;
   }
 
   .btn-text {
-    display: none;
-  }
-
-  .btn-icon {
-    font-size: var(--font-size-base);
+    display: inline;
+    font-size: 0.7rem;
+    line-height: 1.15;
+    text-align: center;
   }
 }
 
@@ -806,6 +810,55 @@
     border: 0;
   }
 
+}
+
+@media (hover: none) {
+  .todo-item:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--color-dark-accent);
+  }
+
+  .todo-item.difficulty-padawan:hover {
+    border-left-color: var(--color-padawan);
+  }
+
+  .todo-item.difficulty-knight:hover {
+    border-left-color: var(--color-knight);
+  }
+
+  .todo-item.difficulty-master:hover {
+    border-left-color: var(--color-master);
+  }
+
+  .todo-item.completed:hover {
+    opacity: 0.7;
+  }
+
+  .action-btn:hover,
+  .complete-btn:hover,
+  .complete-btn.completed:hover,
+  .delete-btn:hover {
+    transform: none;
+    animation: none;
+    box-shadow: none;
+  }
+
+  .complete-btn:hover {
+    background: linear-gradient(135deg, var(--color-padawan), #357abd);
+  }
+
+  .complete-btn.completed:hover {
+    background: linear-gradient(135deg, var(--color-sith-orange), var(--color-sith-red));
+  }
+
+  .delete-btn:hover {
+    background: linear-gradient(135deg, var(--color-sith-red), var(--color-sith-dark-red));
+  }
+
+  .action-btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
 }
 
 /* After the 480px rules so equal-specificity animation declarations do not win. */
